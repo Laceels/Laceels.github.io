@@ -102,7 +102,12 @@
           <button id="index" aria-expanded="false" aria-controls="project-list">Index</button>
         </div>
         <div id="project-list" hidden></div>
-        <a class="explore-link" href="#exploration">Visual exploration ↓</a>
+        <a class="explore-link" href="#exploration" aria-label="Visual exploration">
+          <svg viewBox="30 128 670 191" aria-hidden="true">
+            <image href="media/exploration/lettering.png" width="736" height="506"/>
+          </svg>
+          <span aria-hidden="true">↓</span>
+        </a>
         <div class="zoom">
           <button id="minus" aria-label="Zoom out">−</button>
           <button id="fit">Fit</button>
@@ -132,11 +137,72 @@
         <div class="exhibition-links">
           <a href="#board">↑ Selected work</a>
           <div class="reading-line" aria-hidden="true"></div>
-          <a href="#intro">Back to top ↑</a>
+          <a href="#contact">Contact ↓</a>
         </div>
       </div>
     </section>
   </main>
+  <footer id="contact" aria-labelledby="contact-title">
+    <svg class="contact-art" viewBox="355 -55 1470 830" preserveAspectRatio="none" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path opacity="0.9" d="M329.692 1122.04L701.901 612.173C729.865 573.866 727.075 521.186 695.221 486.047L254.602 0.000732422L227.923 185.041L297.627 1122.04H329.692Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0-contact)"/>
+      <path d="M1898.56 754.589L716.698 321.339C676.144 306.472 630.628 319.324 603.838 353.205L150.002 927.174L268.747 1419.68L1915.07 812.16L1898.56 754.589Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1-contact)"/>
+      <path opacity="0.56" d="M2423.95 766.499L1516.34 433.823C1475.79 418.959 1430.28 431.809 1403.49 465.688L1059.08 901.231L1151.76 1285.64L2436.84 811.434L2423.95 766.499Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint2-contact)"/>
+      <defs>
+        <linearGradient id="paint0-contact" x1="286.651" y1="-1607.27" x2="1722.65" y2="-913.608" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FF8E29"/>
+          <stop offset="0.27983" stop-color="#F15F2C" stop-opacity="0.666985"/>
+          <stop offset="1" stop-color="#D50032" stop-opacity="0.01"/>
+        </linearGradient>
+        <linearGradient id="paint1-contact" x1="-2171.17" y1="2005.2" x2="-1476.07" y2="-772.587" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FF8E29"/>
+          <stop offset="0.27983" stop-color="#F15F2C" stop-opacity="0.666985"/>
+          <stop offset="1" stop-color="#D50032" stop-opacity="0.01"/>
+        </linearGradient>
+        <linearGradient id="paint2-contact" x1="-752.766" y1="1742.68" x2="-210.291" y2="-425.471" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FF8E29"/>
+          <stop offset="0.491559" stop-color="#F15F2C" stop-opacity="0.666985"/>
+          <stop offset="1" stop-color="#D50032" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="contact-content">
+      <h2 id="contact-title" aria-label="Let’s create together.">
+        <svg viewBox="544 532 3898 968" aria-hidden="true">
+          <image href="media/lets-create.png" width="4921" height="2048"/>
+        </svg>
+      </h2>
+      <div class="contact-actions">
+        <!-- Replace the email address here and put the public CV in media/Ladan-Ghezel-CV.pdf. -->
+        <a href="mailto:hello@example.com" aria-label="Email Ladan">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1.8" y="5.8" width="36.4" height="28.4" rx="6"/>
+            <path d="M3.3 8.6 17 20.1q3 2.5 6 0L36.7 8.6M3.6 31.7l10.5-10.2m11.8 0 10.5 10.2M8 9.2h6m2.8 0h.3"/>
+          </svg>
+          <span>Email</span>
+        </a>
+        <a href="https://linkedin.com/in/ladanghezel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1.8" y="1.8" width="36.4" height="36.4" rx="7"/>
+            <circle cx="10.8" cy="10.4" r="2.8"/>
+            <path d="M8.5 16h4.6v16H8.5zM17.3 16h4.5v2.2q1.6-2.7 5.2-2.7 6 0 6 7.3V32h-4.7v-8.5q0-3.7-3-3.7-3.3 0-3.3 4.1V32h-4.7zM5 8v4.3m0 2.7v.2"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="media/Ladan-Ghezel-CV.pdf" download="Ladan-Ghezel-CV.pdf" aria-label="Download CV (PDF)">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M24.5 1.8H10a5 5 0 0 0-5 5v26.4a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V12.3zM24.5 2v7a3.3 3.3 0 0 0 3.3 3.3h7M8.5 8v4.3m0 2.7v.2"/>
+            <path d="M18 17a3.6 3.6 0 0 0-6 2.6v2.6a3.6 3.6 0 0 0 6 2.7M21 16l3.5 10L28 16M12 31.5h16"/>
+          </svg>
+          <span>Download CV</span>
+        </a>
+        <p role="status" id="cv-status"></p>
+      </div>
+    </div>
+    <div class="contact-signature">
+      <a href="#intro" aria-label="Back to top"><img src="media/laceels.png" alt="Laceels"></a>
+      <small>© Laceels – Ladan Ghezel, 2027</small>
+    </div>
+  </footer>
   <dialog aria-labelledby="project">
     <button class="close" aria-label="Close project" autofocus>×</button>
     <article>

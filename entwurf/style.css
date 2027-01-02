@@ -22,7 +22,7 @@ button:disabled { opacity: .28; cursor: default }
 button:enabled:hover, a:hover { color: #ff916b }
 :focus-visible { outline: 2px solid #ff8456; outline-offset: 4px }
 img { display: block; user-select: none; -webkit-user-drag: none }
-section {
+section, #contact {
   position: relative;
   height: 100dvh;
   scroll-snap-align: start;
@@ -180,7 +180,18 @@ h1 {
 
 .board-links { display: flex; gap: 22px; align-items: center }
 .tools { bottom: 4%; font-size: 16px; justify-content: space-between }
-.explore-link { position: absolute; left: 50%; transform: translateX(-50%); padding-block: 12px; white-space: nowrap }
+.explore-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+}
+.explore-link svg { width: clamp(125px, 17dvh, 185px); transition: transform .25s ease }
+.explore-link:is(:hover, :focus-visible) svg { transform: rotate(-3deg) }
+.explore-link span { font-size: 1.15em }
 .zoom { display: flex; gap: 6px }
 .tools button, .gallery button { min-width: 44px; height: 44px }
 .zoom button:not(#fit) { font-size: 24px }
@@ -283,6 +294,102 @@ h1 {
   .dreamers   { --x: 18;  --y: 2444; --w: 545; z-index: 1 }
   .love       { --x: 153; --y: 2704; --w: 567 }
   .window-cat { --x: 271; --y: 2900; --w: 500 }
+}
+
+#contact { background: #000; isolation: isolate; color: white }
+.contact-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.contact-art path { transform-box: fill-box; transform-origin: center }
+.contact-art path:nth-child(1) { --angle: -16deg; --delay: .18s }
+.contact-art path:nth-child(2) { --angle: -10deg; --delay: .09s }
+.contact-art path:nth-child(3) { --angle: -6deg; --delay: 0s }
+@media (prefers-reduced-motion: no-preference) {
+  #contact.waiting .contact-art { visibility: hidden }
+  #contact.arriving .contact-art path {
+    animation: deal .95s cubic-bezier(.19,.85,.27,1) var(--delay) both;
+  }
+  @keyframes deal {
+    from { transform: translate(-2300px, 72px) rotate(var(--angle)) }
+    to { transform: translate(0, 0) rotate(0) }
+  }
+}
+.contact-content {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(41vw, 74dvh);
+  text-align: center;
+}
+#contact-title svg { display: block; width: 100% }
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 1.4vw, 26px);
+  position: relative;
+  margin-top: 5px;
+}
+.contact-actions a {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 46px;
+}
+.contact-actions svg {
+  width: clamp(32px, 2.65vw, 50px);
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform .25s ease;
+}
+.contact-actions a:is(:hover, :focus-visible) svg { transform: translateY(-3px) }
+.contact-actions span, #cv-status {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  font-size: 14px;
+  letter-spacing: .045em;
+}
+.contact-actions span { opacity: 0; transition: opacity .2s }
+.contact-actions:has(#cv-status:empty) a:is(:hover, :focus-visible) span { opacity: 1 }
+.contact-signature {
+  position: absolute;
+  bottom: 4.7%;
+  left: 8.7%;
+  display: flex;
+  align-items: center;
+  gap: 1.35vw;
+}
+.contact-signature img { width: min(12.5vw, 22.2dvh); transition: transform .28s ease }
+.contact-signature a:is(:hover, :focus-visible) img { transform: rotate(-4deg) scale(1.06) }
+.contact-signature small {
+  font-size: clamp(12px, 1.15vw, 22px);
+  font-weight: 300;
+  letter-spacing: .32em;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .contact-art { inset: auto auto 0 -7%; width: 123%; height: 68% }
+  .contact-content { top: 22%; width: min(81vw, 68dvh) }
+  .contact-actions { margin-top: 14px }
+  .contact-signature { left: 5%; gap: 2vw; bottom: 7% }
+  .contact-signature img { width: min(21vw, 150px) }
+  .contact-signature small { font-size: clamp(10px, 2.8vw, 16px); letter-spacing: .14em }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .contact-content { top: 12%; width: min(39vw, 68dvh) }
+  .contact-signature img { width: 20dvh }
+  .contact-signature small { font-size: 11px }
+  .explore-link svg { width: 106px }
 }
 
 dialog {
@@ -469,6 +576,7 @@ dt { text-transform: uppercase }
   .zoom { right: 4% }
   #project-list { bottom: calc(3% + 46px); left: 4%; z-index: 4 }
   .explore-link { left: 4%; top: clamp(35px, 6dvh, 60px); transform: translateY(-50%); z-index: 3; font-size: min(14px, 3.7vw) }
+  .explore-link svg { width: min(31vw, 140px) }
   .films { grid-template-columns: 1fr; gap: 22px }
   .concept-label, .finished-label { width: auto; height: 40px; max-width: 95% }
   .finished-label { height: 34px }

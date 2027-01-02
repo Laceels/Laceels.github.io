@@ -143,7 +143,45 @@ const catObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: .6 })
 catObserver.observe(windowCat)
 
-for (const home of document.querySelectorAll('.home')) {
+const contact = select('#contact')
+// The gallery can stop exactly at the footer edge. Wait until it is in view.
+contact.classList.add('waiting')
+const contactObserver = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio >= .32) {
+    contact.classList.replace('waiting', 'arriving')
+  } else if (entry.intersectionRatio < .01) {
+    contact.classList.replace('arriving', 'waiting')
+  }
+}, { threshold: [.01, .32] })
+contactObserver.observe(contact)
+
+// Keep the preview usable until the public PDF has been placed in media/.
+const cv = select('#contact a[download]')
+const cvStatus = select('#cv-status')
+let clearStatus
+cv.addEventListener('click', async event => {
+  event.preventDefault()
+  clearTimeout(clearStatus)
+  cvStatus.textContent = 'Loading CV…'
+  try {
+    const response = await fetch(cv.href)
+    if (!response.ok || !response.headers.get('Content-Type')?.includes('application/pdf')) {
+      cvStatus.textContent = 'CV coming soon'
+    } else {
+      const file = document.createElement('a')
+      file.href = URL.createObjectURL(await response.blob())
+      file.download = cv.download
+      file.click()
+      setTimeout(() => URL.revokeObjectURL(file.href), 30000)
+      cvStatus.textContent = ''
+    }
+  } catch {
+    cvStatus.textContent = 'Unable to load CV. Please try again.'
+  }
+  clearStatus = setTimeout(() => { cvStatus.textContent = '' }, 3000)
+})
+
+for (const home of document.querySelectorAll('a[href="#intro"]')) {
   home.addEventListener('click', () => {
     for (const animation of select('.signature').getAnimations({ subtree: true })) {
       animation.currentTime = 0
@@ -153,19 +191,26 @@ for (const home of document.querySelectorAll('.home')) {
 }
 window.addEventListener('keydown', event => {
   if (dialog.open || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return
-  const inExhibition = exploration.getBoundingClientRect().top <= 1
+  const atContact = contact.getBoundingClientRect().top <= 1
+  const inExhibition = !atContact && exploration.getBoundingClientRect().top <= 1
   const arrows = inExhibition && travel
     ? { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -1, ArrowRight: 1 }
     : { ArrowUp: -1, ArrowDown: 1 }
   const direction = arrows[event.key]
   if (!direction) return
   event.preventDefault()
+  const end = contact.offsetTop - innerHeight
+  if (atContact) {
+    if (direction < 0) window.scrollTo({ top: end })
+    return
+  }
   if (inExhibition) {
     const start = exploration.offsetTop
     if (direction < 0 && window.scrollY <= start + 1) board.scrollIntoView()
+    else if (direction > 0 && window.scrollY >= end - 1) contact.scrollIntoView()
     else {
       const step = travel ? innerWidth * .66 : innerHeight * .8
-      window.scrollTo({ top: Math.max(start, window.scrollY + direction * step) })
+      window.scrollTo({ top: Math.min(end, Math.max(start, window.scrollY + direction * step)) })
     }
     return
   }
