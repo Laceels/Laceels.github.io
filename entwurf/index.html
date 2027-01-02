@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laceels — Ladan Ghezel · Design Engineer</title>
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+</head>
+<body data-scene="intro">
+<main>
+<section id="intro" aria-label="Laceels">
+  <button data-go="profile" aria-label="Meet Ladan Ghezel"><img src="../assets/logo.png" alt="Laceels"></button>
+</section>
+<section id="profile" inert aria-label="Profile">
+  <img class="shape red" src="rot.png" alt="">
+  <img class="shape orange" src="orange.png" alt="">
+  <div class="bio">
+    <p class="name">Hi, I’m Ladan Ghezel.</p>
+    <h1>Design Engineer</h1>
+    <p class="statement">Connecting design, technology and creativity.</p>
+    <p class="skills">UX/UI &nbsp;·&nbsp; Research &nbsp;·&nbsp; Frontend &nbsp;·&nbsp; Data Visualisation</p>
+  </div>
+  <button class="explore" data-go="board">Explore</button>
+</section>
+<section id="board" inert aria-label="Project board">
+  <div id="canvas">
+    <div id="world">
+      <h2>Selected work<span>.</span></h2>
+      <!-- <svg class="line" viewBox="0 0 170 76" aria-hidden="true"><path d="M2 3Q10 80 159 56m-19-12 21 12-17 17"/></svg> -->
+      <button class="work" data-demo="output_new.mp4">
+        <img src="WhatsUpp.jpg" alt=""><b>WhatsUpp</b><small>Interactive data visualisation</small>
+      </button>
+      <button class="work" data-demo="MindCraftAI.mp4">
+        <img src="MindCraftAI.jpg" alt=""><b>MindCraftAI</b><small>Creative planning web app</small>
+      </button>
+      <button class="work" data-demo="UXcuseMe_Figma AI Plugin.mp4">
+        <img src="UXcuseMe.jpg" alt=""><b>UXcuseMe</b><small>UX research plugin for Figma</small>
+      </button>
+    </div>
+  </div>
+  <div class="tools"><button data-go="profile">← Profile</button><span>Drag to pan · Select a project to play</span>
+    <div><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+  </div>
+</section>
+</main>
+<nav inert>
+  <a href="https://linkedin.com/in/ladanghezel" target="_blank" rel="noreferrer">Say hello.</a>
+  <button data-go="intro" aria-label="Replay intro"><img src="../assets/logo.png" alt="Laceels"></button>
+  <button id="switcher" data-go="board">Projects</button>
+</nav>
+<dialog aria-labelledby="project">
+  <header><h2 id="project"></h2><button aria-label="Close video">×</button></header>
+  <video controls playsinline></video>
+</dialog>
+</body></html>
