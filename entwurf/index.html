@@ -66,7 +66,7 @@
         <a class="home" href="#intro" aria-label="Replay intro"><img src="media/laceels.png" alt=""></a>
         <a href="#profile">About</a>
       </nav>
-      <div id="canvas">
+      <div id="canvas" title="Drag to pan · Select a project to open">
         <div id="world">
           <h2>Selected work<span>.</span></h2>
           <button class="work whatsupp" data-project="whatsupp">
@@ -102,11 +102,37 @@
           <button id="index" aria-expanded="false" aria-controls="project-list">Index</button>
         </div>
         <div id="project-list" hidden></div>
-        <span>Drag to pan · Select a project to open</span>
+        <a class="explore-link" href="#exploration">Visual exploration ↓</a>
         <div class="zoom">
           <button id="minus" aria-label="Zoom out">−</button>
           <button id="fit">Fit</button>
           <button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </section>
+    <section id="exploration" aria-labelledby="exploration-title">
+      <div class="exhibition">
+        <div class="panorama">
+          <h2 id="exploration-title"><img src="media/exploration/title.webp" alt="Visual Exploration"></h2>
+          <img class="friends" loading="lazy" src="media/exploration/friends.webp" alt="Friends posing in front of a painted shutter">
+          <img class="juice-bar" loading="lazy" src="media/exploration/juice-bar.webp" alt="Two people walking past a colourful juice bar mural">
+          <img class="plant" loading="lazy" src="media/exploration/plant.webp" alt="A wide-eyed black cat under a trailing plant">
+          <img class="portrait" loading="lazy" src="media/exploration/portrait.webp" alt="Black and white portrait framed by loose strands of hair">
+          <img class="flower" loading="lazy" src="media/exploration/flower.webp" alt="Fine white petals with a burst of red ink">
+          <img class="sunglasses" loading="lazy" src="media/exploration/sunglasses.webp" alt="Marlene wearing sunglasses in blue light">
+          <img class="dreamers" loading="lazy" src="media/exploration/dreamers.webp" alt="From dreamers to makers">
+          <img class="cat" loading="lazy" src="media/exploration/cat.webp" alt="A detailed illustration of a long-haired tabby">
+          <img class="marlene" loading="lazy" src="media/exploration/marlene.webp" alt="Marlene resting her chin on her hand">
+          <img class="butterfly" loading="lazy" src="media/exploration/butterfly.webp" alt="A butterfly and a lily drawn in white">
+          <img class="love" loading="lazy" src="media/exploration/love.webp" alt="Red LOVE sculpture seen from behind">
+          <button class="window-cat" aria-label="Replay the animation of the cat in the golden frame">
+            <img loading="lazy" src="media/exploration/window.webp" alt="">
+          </button>
+        </div>
+        <div class="exhibition-links">
+          <a href="#board">↑ Selected work</a>
+          <div class="reading-line" aria-hidden="true"></div>
+          <a href="#intro">Back to top ↑</a>
         </div>
       </div>
     </section>

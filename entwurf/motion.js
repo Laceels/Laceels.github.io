@@ -103,6 +103,46 @@ window.addEventListener('scroll', updateOpening, { passive: true })
 window.addEventListener('resize', updateOpening)
 updateOpening()
 
+// A single native scroll path drives the panorama in both directions.
+const exploration = select('#exploration')
+const exhibition = select('.exhibition')
+const panorama = select('.panorama')
+const windowCat = select('.window-cat')
+let travel = 0
+let distance = 0
+
+function updateExhibition() {
+  if (!travel) return
+  const progress = Math.min(1, Math.max(0, -exploration.getBoundingClientRect().top / travel))
+  // The strip starts centred in its grid cell.
+  panorama.style.setProperty('--offset', (0.5 - progress) * distance + 'px')
+  exhibition.style.setProperty('--progress', progress)
+}
+
+function measureExhibition() {
+  travel = exploration.offsetHeight - exhibition.offsetHeight
+  distance = panorama.offsetWidth - exhibition.clientWidth
+  if (!travel) panorama.style.removeProperty('--offset')
+  updateExhibition()
+}
+new ResizeObserver(measureExhibition).observe(exhibition)
+window.addEventListener('scroll', updateExhibition, { passive: true })
+measureExhibition()
+
+function playWindowCat() {
+  windowCat.querySelector('img').src = 'media/exploration/window-loop.webp'
+}
+windowCat.onclick = playWindowCat
+windowCat.onfocus = () => {
+  if (travel && windowCat.matches(':focus-visible')) {
+    window.scrollTo({ top: exploration.offsetTop + travel })
+  }
+}
+const catObserver = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio >= .6 && !reducedMotion.matches) playWindowCat()
+}, { threshold: .6 })
+catObserver.observe(windowCat)
+
 for (const home of document.querySelectorAll('.home')) {
   home.addEventListener('click', () => {
     for (const animation of select('.signature').getAnimations({ subtree: true })) {
@@ -113,10 +153,23 @@ for (const home of document.querySelectorAll('.home')) {
 }
 window.addEventListener('keydown', event => {
   if (dialog.open || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return
-  const direction = { ArrowUp: -1, ArrowDown: 1 }[event.key]
+  const inExhibition = exploration.getBoundingClientRect().top <= 1
+  const arrows = inExhibition && travel
+    ? { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -1, ArrowRight: 1 }
+    : { ArrowUp: -1, ArrowDown: 1 }
+  const direction = arrows[event.key]
   if (!direction) return
-  const sections = [select('#intro'), profile, board]
-  const current = Math.round(window.scrollY / profile.offsetHeight)
   event.preventDefault()
+  if (inExhibition) {
+    const start = exploration.offsetTop
+    if (direction < 0 && window.scrollY <= start + 1) board.scrollIntoView()
+    else {
+      const step = travel ? innerWidth * .66 : innerHeight * .8
+      window.scrollTo({ top: Math.max(start, window.scrollY + direction * step) })
+    }
+    return
+  }
+  const sections = [select('#intro'), profile, board, exploration]
+  const current = Math.round(window.scrollY / profile.offsetHeight)
   sections[current + direction]?.scrollIntoView()
 })

@@ -180,7 +180,7 @@ h1 {
 
 .board-links { display: flex; gap: 22px; align-items: center }
 .tools { bottom: 4%; font-size: 16px; justify-content: space-between }
-.tools span { position: absolute; left: 50%; transform: translateX(-50%); font-size: 14px; color: #c9c4c6; pointer-events: none }
+.explore-link { position: absolute; left: 50%; transform: translateX(-50%); padding-block: 12px; white-space: nowrap }
 .zoom { display: flex; gap: 6px }
 .tools button, .gallery button { min-width: 44px; height: 44px }
 .zoom button:not(#fit) { font-size: 24px }
@@ -194,6 +194,96 @@ h1 {
   box-shadow: 0 15px 50px #0008;
 }
 #project-list button { display: block; text-align: left; width: 100% }
+
+/* Use the original 3904 × 982 artwork as the coordinate system. */
+#exploration {
+  --strip-width: calc(min(100dvh, 85vw) * 3904 / 982);
+  height: calc(100dvh + max(0px, var(--strip-width) - 100vw));
+  background: #000;
+}
+.exhibition {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+}
+.panorama {
+  position: relative;
+  container-type: inline-size;
+  width: var(--strip-width);
+  aspect-ratio: 3904 / 982;
+  transform: translateX(var(--offset, 0px));
+}
+.panorama > * {
+  --unit: calc(100cqw / 3904);
+  position: absolute;
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+  width: calc(var(--w) * var(--unit));
+}
+.panorama > * img { width: 100% }
+#exploration-title { --x: 1655; --y: 0; --w: 736; z-index: 1; pointer-events: none }
+.friends    { --x: 420;  --y: 220; --w: 312 }
+.juice-bar  { --x: 767;  --y: 132; --w: 472 }
+.plant      { --x: 43;   --y: 358; --w: 604 }
+.portrait   { --x: 1315; --y: 88;  --w: 456 }
+.flower     { --x: 1237; --y: 406; --w: 530 }
+.cat        { --x: 1709; --y: 145; --w: 600 }
+.sunglasses { --x: 2297; --y: 60;  --w: 411 }
+.dreamers   { --x: 2118; --y: 708; --w: 652 }
+.marlene    { --x: 2732; --y: 371; --w: 300 }
+.butterfly  { --x: 2776; --y: 65;  --w: 472 }
+.love       { --x: 3207; --y: 193; --w: 532 }
+.window-cat { --x: 3312; --y: 398; --w: 499; aspect-ratio: 1 }
+.exhibition-links {
+  position: absolute;
+  inset: auto 4% 1.4dvh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: #cecacc;
+}
+.exhibition-links a { padding-block: 12px }
+.reading-line {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  height: 1px;
+  background: #ffffff38;
+}
+.reading-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+/* A vertical collage keeps the pieces readable on phones and avoids sideways motion. */
+@media (max-aspect-ratio: 4/5), (max-width: 700px), (prefers-reduced-motion: reduce) {
+  #exploration { height: auto }
+  .exhibition { position: relative; height: auto; padding-bottom: 72px }
+  .reading-line { display: none }
+  .panorama { width: min(100%, 790px); aspect-ratio: 800 / 3450; transform: none }
+  .panorama > * { --unit: calc(100cqw / 800) }
+  #exploration-title { --x: 32; --y: -74 }
+  .friends    { --x: 46;  --y: 345;  --w: 312 }
+  .juice-bar  { --x: 392; --y: 278;  --w: 365 }
+  .plant      { --x: -28; --y: 540;  --w: 466 }
+  .portrait   { --x: -15; --y: 1010; --w: 451 }
+  .flower     { --x: 0;   --y: 1310; --w: 434 }
+  .cat        { --x: 308; --y: 950;  --w: 562 }
+  .sunglasses { --x: 15;  --y: 1770; --w: 429 }
+  .marlene    { --x: 474; --y: 2060; --w: 290 }
+  .butterfly  { --x: 411; --y: 1680; --w: 392 }
+  .dreamers   { --x: 18;  --y: 2444; --w: 545; z-index: 1 }
+  .love       { --x: 153; --y: 2704; --w: 567 }
+  .window-cat { --x: 271; --y: 2900; --w: 500 }
+}
 
 dialog {
   width: min(83vw, 1570px);
@@ -343,7 +433,6 @@ dt { text-transform: uppercase }
   .signature span { font-size: 7vw }
   .statement { max-width: min(82vw,410px); margin: auto }
   .skills { max-width: 86vw; margin: 1.6em auto 0 }
-  .tools span { display: none }
   #world { width: 700px; height: 1220px }
   #world h2 { top: 8px; left: 30px; font-size: 62px }
   .work { font-size: 32px }
@@ -360,7 +449,6 @@ dt { text-transform: uppercase }
   #viewer { height: min(40dvh,54vw) }
   .gallery { padding: 0 6px }
   .close { position: sticky; display: block; margin: 0 0 -44px auto; top: 0; background: #101013; border-radius: 0 0 0 8px }
-  .tools span { display: none }
   #project { font-size: clamp(29px,6.6vw,42px); margin: 10px 0 16px }
   dl { margin-top: 20px }
   #tools { gap: 8px }
@@ -375,6 +463,12 @@ dt { text-transform: uppercase }
 }
 @media (max-width: 540px) {
   .board-links { gap: 10px }
+  .tools { position: static; font-size: 14px }
+  .board-links, .zoom { position: absolute; bottom: 3%; z-index: 3 }
+  .board-links { left: 4% }
+  .zoom { right: 4% }
+  #project-list { bottom: calc(3% + 46px); left: 4%; z-index: 4 }
+  .explore-link { left: 4%; top: clamp(35px, 6dvh, 60px); transform: translateY(-50%); z-index: 3; font-size: min(14px, 3.7vw) }
   .films { grid-template-columns: 1fr; gap: 22px }
   .concept-label, .finished-label { width: auto; height: 40px; max-width: 95% }
   .finished-label { height: 34px }
