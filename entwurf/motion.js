@@ -1,91 +1,122 @@
-const $ = s => document.querySelector(s)
-const body = document.body, nav = $('nav'), shortcut = $('#switcher')
-const canvas = $('#canvas'), world = $('#world'), modal = $('dialog'), video = $('video')
-let x, y, scale, base, drag, moved = false, lastWheel = 0
+const canvas = select('#canvas')
+const world = select('#world')
+const red = select('.red')
+const orange = select('.orange')
+const profile = select('#profile')
+const board = select('#board')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const portrait = matchMedia('(max-aspect-ratio: 1/1)')
+let x, y, scale, base, drag
+let moved = false
 
-function show(scene) {
-  if (body.dataset.scene === scene) return
-  body.dataset.scene = scene
-  document.querySelectorAll('section').forEach(el => {el.inert = el.id !== scene})
-  nav.inert = scene === 'intro'
-  shortcut.dataset.go = scene === 'board' ? 'profile' : 'board'
-  shortcut.textContent = scene === 'board' ? 'About' : 'Projects'
-  if (scene === 'board') fit()
-  const target = $('#'+scene+' button')
-  target.focus({preventScroll:true})
-}
-document.querySelectorAll('[data-go]').forEach(button => button.onclick = () => show(button.dataset.go))
 function paint() {
-  const w = canvas.clientWidth, h = canvas.clientHeight
-  const min = Math.min(115, w / 3)
-  x = Math.min(w-min, Math.max(min-world.offsetWidth*scale, x))
-  y = Math.min(h*.68, Math.max(h*.32-world.offsetHeight*scale, y))
-  world.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')'
-  canvas.style.backgroundSize = 26*scale+'px '+26*scale+'px'
-  canvas.style.backgroundPosition = x+'px '+y+'px'
+  const width = canvas.clientWidth
+  const height = canvas.clientHeight
+  const edge = Math.min(115, width / 3)
+  x = Math.min(width - edge, Math.max(edge - world.offsetWidth * scale, x))
+  y = Math.min(height * .68, Math.max(height * .32 - world.offsetHeight * scale, y))
+  world.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')'
+  const step = 37 * scale
+  canvas.style.backgroundSize = step + 'px ' + step + 'px'
+  canvas.style.backgroundPosition = x + 'px ' + y + 'px'
+  canvas.classList.toggle('zoomed', scale > base)
+  select('#minus').disabled = scale <= base * .72
+  select('#plus').disabled = scale >= base * 3
 }
+
 function fit() {
-  const w = canvas.clientWidth, h = canvas.clientHeight
-  base = scale = Math.min(w*.86/world.offsetWidth, h*.65/world.offsetHeight, 1.65)
-  x = (w-world.offsetWidth*scale)/2
-  y = (h-world.offsetHeight*scale)/2
+  const width = canvas.clientWidth
+  const height = canvas.clientHeight
+  base = Math.min(width * .89 / world.offsetWidth, height * .77 / world.offsetHeight)
+  scale = base
+  x = (width - world.offsetWidth * scale) / 2
+  y = (height - world.offsetHeight * scale) / 2
   paint()
 }
-function zoom(factor, cx = innerWidth/2, cy = innerHeight/2) {
-  const next = Math.max(.65*base,Math.min(base*3,scale*factor))
-  x = cx-(cx-x)*next/scale
-  y = cy-(cy-y)*next/scale
+
+function zoom(factor) {
+  const cx = canvas.clientWidth / 2
+  const cy = canvas.clientHeight / 2
+  const next = Math.max(.72 * base, Math.min(base * 3, scale * factor))
+  x = cx - (cx - x) * next / scale
+  y = cy - (cy - y) * next / scale
   scale = next
   paint()
 }
-$('#fit').onclick = fit
-$('#plus').onclick = () => zoom(1.25)
-$('#minus').onclick = () => zoom(.8)
-window.addEventListener('resize',fit)
+
+select('#fit').onclick = fit
+select('#plus').onclick = () => zoom(1.25)
+select('#minus').onclick = () => zoom(.8)
+new ResizeObserver(fit).observe(canvas)
 fit()
-window.addEventListener('wheel', e=>{
-  if(modal.open || e.ctrlKey) return
-  e.preventDefault()
-  const scene = body.dataset.scene
-  if(scene === 'board') {
-    x -= e.deltaX; y -= e.deltaY; paint()
-  } else if(Math.abs(e.deltaY)>4 && performance.now()-lastWheel>220) {
-    if(scene==='intro' && e.deltaY>0) show('profile')
-    if(scene==='profile' && e.deltaY<0) show('intro')
-  }
-  lastWheel = performance.now()
-},{passive:false})
-window.addEventListener('keydown', e=>{
-  if(modal.open) return
-  const scene = body.dataset.scene
-  if(e.key==='Escape') show(scene==='board'?'profile':'intro')
-  if(e.key==='ArrowDown' && scene!=='board') show(scene==='intro'?'profile':'board')
-  if(e.key==='ArrowUp' && scene==='profile') show('intro')
-})
-canvas.onpointerdown = e=>{
-  if(!e.isPrimary || e.button!==0) return
-  moved=false
-  drag={id:e.pointerId,x,y,startX:e.clientX,startY:e.clientY}
+
+canvas.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return
+  moved = false
+  drag = { id: event.pointerId, x, y, startX: event.clientX, startY: event.clientY }
 }
-canvas.onpointermove = e=>{
-  if(!drag || drag.id!==e.pointerId) return
-  const dx=e.clientX-drag.startX, dy=e.clientY-drag.startY
-  if(!moved && Math.hypot(dx,dy)<6) return
-  moved=true
-  canvas.setPointerCapture(e.pointerId)
-  x=drag.x+dx; y=drag.y+dy
+canvas.onpointermove = event => {
+  if (drag?.id !== event.pointerId) return
+  const dx = event.clientX - drag.startX
+  const dy = event.clientY - drag.startY
+  if (!moved && Math.hypot(dx, dy) < 6) return
+  moved = true
+  canvas.setPointerCapture(event.pointerId)
+  x = drag.x + dx
+  y = drag.y + dy
   paint()
 }
-window.onpointerup = window.onpointercancel = e=>{if(drag?.id===e.pointerId) drag=null}
-document.querySelectorAll('.work').forEach(button=>{
-  button.onclick = e=>{
-    if(moved && e.detail) return
-    $('#project').textContent=button.querySelector('b').textContent
-    video.src='../assets/video/'+button.dataset.demo
-    modal.showModal()
-    video.play().catch(()=>{})
+function releaseDrag(event) {
+  if (drag?.id === event.pointerId) drag = null
+}
+window.addEventListener('pointerup', releaseDrag)
+window.addEventListener('pointercancel', releaseDrag)
+
+for (const card of document.querySelectorAll('.work')) {
+  card.onclick = event => {
+    if (moved && event.detail) return
+    openProject(card.dataset.project)
   }
-  button.onfocus = ()=>{if(button.matches(':focus-visible') && body.dataset.scene==='board') fit()}
+  card.onfocus = () => {
+    if (card.matches(':focus-visible') && !dialog.open) {
+      const rect = card.getBoundingClientRect()
+      if (rect.left < 0 || rect.right > innerWidth || rect.top < 0 || rect.bottom > innerHeight) fit()
+    }
+  }
+}
+
+// Native scroll snapping keeps wheel, trackpad and touch navigation consistent.
+function updateOpening() {
+  const progress = window.scrollY / profile.offsetHeight
+  const enter = Math.min(1, Math.max(0, progress))
+  const exit = Math.min(1, Math.max(0, progress - 1))
+  const fade = reducedMotion.matches ? 1 : 1 - exit
+  orange.style.opacity = fade
+  red.style.opacity = enter * fade
+  const movement = reducedMotion.matches ? 0 : 1
+  const shift = portrait.matches ? -36 : 0
+  orange.style.transform = 'translate(' + (exit * 62 * movement) + '%, ' + (shift * enter) +
+    '%) scale(' + (1 - enter * .29) + ')'
+  red.style.transform = 'translateX(' + ((enter - 1 - exit) * 55 * movement) + '%) rotate(-7deg)'
+}
+window.addEventListener('scroll', updateOpening, { passive: true })
+window.addEventListener('resize', updateOpening)
+updateOpening()
+
+for (const home of document.querySelectorAll('.home')) {
+  home.addEventListener('click', () => {
+    for (const animation of select('.signature').getAnimations({ subtree: true })) {
+      animation.currentTime = 0
+      animation.play()
+    }
+  })
+}
+window.addEventListener('keydown', event => {
+  if (dialog.open || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return
+  const direction = { ArrowUp: -1, ArrowDown: 1 }[event.key]
+  if (!direction) return
+  const sections = [select('#intro'), profile, board]
+  const current = Math.round(window.scrollY / profile.offsetHeight)
+  event.preventDefault()
+  sections[current + direction]?.scrollIntoView()
 })
-$('dialog button').onclick=()=>modal.close()
-modal.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}

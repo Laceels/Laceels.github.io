@@ -1,57 +1,166 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Laceels — Ladan Ghezel · Design Engineer</title>
-<link rel="stylesheet" href="style.css">
-<script src="motion.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Laceels — Ladan Ghezel · Design Engineer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="projects.js"></script>
+  <script defer src="motion.js"></script>
 </head>
-<body data-scene="intro">
-<main>
-<section id="intro" aria-label="Laceels">
-  <button data-go="profile" aria-label="Meet Ladan Ghezel"><img src="../assets/logo.png" alt="Laceels"></button>
-</section>
-<section id="profile" inert aria-label="Profile">
-  <img class="shape red" src="rot.png" alt="">
-  <img class="shape orange" src="orange.png" alt="">
-  <div class="bio">
-    <p class="name">Hi, I’m Ladan Ghezel.</p>
-    <h1>Design Engineer</h1>
-    <p class="statement">Connecting design, technology and creativity.</p>
-    <p class="skills">UX/UI &nbsp;·&nbsp; Research &nbsp;·&nbsp; Frontend &nbsp;·&nbsp; Data Visualisation</p>
-  </div>
-  <button class="explore" data-go="board">Explore</button>
-</section>
-<section id="board" inert aria-label="Project board">
-  <div id="canvas">
-    <div id="world">
-      <h2>Selected work<span>.</span></h2>
-      <!-- <svg class="line" viewBox="0 0 170 76" aria-hidden="true"><path d="M2 3Q10 80 159 56m-19-12 21 12-17 17"/></svg> -->
-      <button class="work" data-demo="output_new.mp4">
-        <img src="WhatsUpp.jpg" alt=""><b>WhatsUpp</b><small>Interactive data visualisation</small>
-      </button>
-      <button class="work" data-demo="MindCraftAI.mp4">
-        <img src="MindCraftAI.jpg" alt=""><b>MindCraftAI</b><small>Creative planning web app</small>
-      </button>
-      <button class="work" data-demo="UXcuseMe_Figma AI Plugin.mp4">
-        <img src="UXcuseMe.jpg" alt=""><b>UXcuseMe</b><small>UX research plugin for Figma</small>
-      </button>
+<body>
+  <main>
+    <div class="opening">
+      <div class="artwork" aria-hidden="true">
+        <img class="orange" src="orange.png" alt="">
+        <img class="red" src="rot.png" alt="">
+      </div>
+      <section id="intro" aria-label="Laceels">
+        <a class="signature" href="#profile" aria-label="Laceels Portfolio — Meet Ladan Ghezel">
+          <svg viewBox="355 220 1360 1590" aria-hidden="true">
+            <defs>
+              <!-- Trace the original signature in pen order, including the flourish and three marks. -->
+              <mask id="ink" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="2056">
+                <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                  <path pathLength="1" style="--delay:0s;--duration:1s" stroke-width="112"
+                    d="M715 913 C804 751 878 479 826 420 C759 345 656 465 609 704 C558 965 644 1539 559 1710 C520 1808 372 1654 414 1511 C461 1340 621 1354 781 1383 C971 1412 1185 1312 1284 1206"/>
+                  <path pathLength="1" style="--delay:.91s;--duration:.31s" stroke-width="94"
+                    d="M717 1137 C737 1050 862 1014 834 1119 Q807 1261 691 1243 C636 1237 710 1172 818 1144"/>
+                  <path pathLength="1" style="--delay:1.18s;--duration:.23s" stroke-width="81"
+                    d="M989 1048 C931 1015 831 1167 905 1184 Q931 1198 1013 1124"/>
+                  <path pathLength="1" style="--delay:1.36s;--duration:.28s" stroke-width="91"
+                    d="M1035 1070 C1118 1028 1127 948 1070 1009 C1038 1043 994 1164 1078 1150 Q1132 1142 1177 1083"/>
+                  <path pathLength="1" style="--delay:1.6s;--duration:.27s" stroke-width="95"
+                    d="M1175 1038 C1267 989 1272 903 1210 974 C1155 1041 1148 1124 1236 1108 Q1292 1088 1316 1050"/>
+                  <path pathLength="1" style="--delay:1.82s;--duration:.57s" stroke-width="122"
+                    d="M1380 1064 C1252 1129 1286 694 1366 469 C1448 231 1591 323 1545 480 Q1514 597 1394 734"/>
+                  <path pathLength="1" style="--delay:2.33s;--duration:.31s" stroke-width="97"
+                    d="M1384 1065 Q1538 917 1491 900 C1430 880 1420 960 1494 994 C1634 1096 1486 1080 1411 1100"/>
+                  <path pathLength="1" style="--delay:2.62s;--duration:.07s" stroke-width="78" d="M1640 510 l20 -12"/>
+                  <path pathLength="1" style="--delay:2.72s;--duration:.07s" stroke-width="74" d="M1653 390 l33 -18"/>
+                  <path pathLength="1" style="--delay:2.82s;--duration:.07s" stroke-width="88" d="M1607 258 l16 21"/>
+                </g>
+              </mask>
+            </defs>
+            <image href="media/laceels.png" width="2048" height="2056" mask="url(#ink)"/>
+          </svg>
+          <span>Portfolio</span>
+        </a>
+      </section>
+      <section id="profile" aria-label="Profile">
+        <nav>
+          <a href="#board">Projects</a>
+          <a class="home" href="#intro" aria-label="Replay intro"><img src="media/laceels.png" alt=""></a>
+        </nav>
+        <div class="bio">
+          <p class="name">Hi, I’m Ladan Ghezel.</p>
+          <h1>Design Engineer</h1>
+          <p class="statement">Connecting design, technology and creativity.</p>
+          <p class="skills">UX/UI &nbsp;·&nbsp; Research &nbsp;·&nbsp; Frontend Development &nbsp;·&nbsp; Data Visualisation</p>
+        </div>
+      </section>
     </div>
-  </div>
-  <div class="tools"><button data-go="profile">← Profile</button><span>Drag to pan · Select a project to play</span>
-    <div><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
-  </div>
-</section>
-</main>
-<nav inert>
-  <a href="https://linkedin.com/in/ladanghezel" target="_blank" rel="noreferrer">Say hello.</a>
-  <button data-go="intro" aria-label="Replay intro"><img src="../assets/logo.png" alt="Laceels"></button>
-  <button id="switcher" data-go="board">Projects</button>
-</nav>
-<dialog aria-labelledby="project">
-  <header><h2 id="project"></h2><button aria-label="Close video">×</button></header>
-  <video controls playsinline></video>
-</dialog>
-</body></html>
+    <section id="board" aria-label="Project board">
+      <nav>
+        <a class="home" href="#intro" aria-label="Replay intro"><img src="media/laceels.png" alt=""></a>
+        <a href="#profile">About</a>
+      </nav>
+      <div id="canvas">
+        <div id="world">
+          <h2>Selected work<span>.</span></h2>
+          <button class="work whatsupp" data-project="whatsupp">
+            <img src="WhatsUpp.jpg" alt="">
+            <strong>WhatsUpp</strong>
+            <small>Interactive data visualisation</small>
+          </button>
+          <button class="work risc" data-project="risc">
+            <img src="media/pioneer.webp" alt="">
+            <strong>RISC Software</strong>
+            <small>Corporate design</small>
+          </button>
+          <button class="work poolcar" data-project="poolcar">
+            <img src="media/car.png" alt="">
+            <strong>PoolCar</strong>
+            <small>Vehicle booking interface</small>
+          </button>
+          <button class="work mindcraft" data-project="mindcraft">
+            <img src="MindCraftAI.jpg" alt="">
+            <strong>MindCraftAI</strong>
+            <small>Creative planning web app</small>
+          </button>
+          <button class="work start" data-project="start">
+            <img src="media/start/11.webp" alt="">
+            <strong>START Magazine</strong>
+            <small>Editorial design</small>
+          </button>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="board-links">
+          <a href="#profile">← Profile</a>
+          <button id="index" aria-expanded="false" aria-controls="project-list">Index</button>
+        </div>
+        <div id="project-list" hidden></div>
+        <span>Drag to pan · Select a project to open</span>
+        <div class="zoom">
+          <button id="minus" aria-label="Zoom out">−</button>
+          <button id="fit">Fit</button>
+          <button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="project">
+    <button class="close" aria-label="Close project" autofocus>×</button>
+    <article>
+      <div class="copy">
+        <p id="context"></p>
+        <h2 id="project"></h2>
+        <p id="description"></p>
+        <dl></dl>
+        <ul id="tools" aria-label="Project tools"></ul>
+      </div>
+      <div id="process" hidden>
+        <svg class="ideas-label" viewBox="414 545 878 437" role="img" aria-label="Ideas">
+          <image href="media/Ideas.png" width="2410" height="2048"/>
+        </svg>
+        <div class="ideas"></div>
+        <div class="films">
+          <div>
+            <svg class="concept-label" viewBox="298 1146 1065 416" role="img" aria-label="Concept">
+              <image href="media/Concept.png" width="2410" height="2048"/>
+            </svg>
+            <button class="film" aria-label="Play design concept">
+              <span>Design Concept</span>
+              <img src="media/concept-preview.jpg" alt="">
+            </button>
+          </div>
+          <div>
+            <svg class="finished-label" viewBox="281 654 1958 375" role="img" aria-label="Finished Project">
+              <image href="media/Finished Project.png" width="2410" height="2048"/>
+            </svg>
+            <button class="film" aria-label="Play implemented prototype">
+              <span>Implemented Prototype</span>
+              <img src="media/prototype-preview.jpg" alt="">
+            </button>
+            <a id="prototype" href="https://laceels.github.io/whatsupp/" target="_blank" rel="noopener">Launch Prototype</a>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="gallery-bar">
+          <button id="expand" aria-label="Enlarge media" aria-pressed="false">⤢</button>
+          <span id="caption" aria-live="polite"></span>
+        </div>
+        <div id="viewer"></div>
+        <div class="controls">
+          <button id="previous" aria-label="Previous item">←</button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next item">→</button>
+        </div>
+      </div>
+    </article>
+  </dialog>
+</body>
+</html>
